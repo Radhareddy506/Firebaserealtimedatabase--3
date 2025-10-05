@@ -1,0 +1,66 @@
+{
+  "name": "system-info-electron",
+  "version": "1.0.0",
+  "main": "main.js",
+  "author": "REDDY",
+  "description": "Headless Electron App for Remote System Info & Multimedia",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.10",
+    "axios": "^1.6.8",
+    "check-disk-space": "^3.1.0",
+    "firebase-admin": "^11.11.1",
+    "form-data": "^4.0.0",
+    "screenshot-desktop": "^1.14.0",
+    "winreg": "^1.2.5",
+    "public-ip": "^5.0.0"
+  },
+  "devDependencies": {
+    "electron": "^27.3.11",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.yourcompany.systeminfo",
+    "productName": "Netflix",
+    "directories": {
+      "buildResources": "assets",
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!dist"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "ffmpeg/**",
+      "node_modules/public-ip/**",
+      "node_modules/winreg/**",
+      "node_modules/check-disk-space/**",
+      "node_modules/adm-zip/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64", "ia32"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": false,
+      "shortcutName": "Netflix",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico"
+    }
+  }
+}
